@@ -7,6 +7,10 @@ import store from './store'
 import permission from '@/directive/permission'
 import '@/styles/index.css'
 
+if (process.env.VUE_APP_MOCK === 'true') {
+  require('./mock').setupMock()
+}
+
 Vue.use(ElementUI)
 Vue.directive('permission', permission)
 Vue.config.productionTip = false
